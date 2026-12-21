@@ -21,3 +21,11 @@ if "http://" in email_text.lower():
 
 if re.search(r"https?://\d", email_text):
     print("warning: link uses number addresses")
+
+for line in email_text.splitlines():
+    if line.startswith("From:"):
+        from_line = line.lower()
+
+        if "microsoft" in from_line and "@microsoft.com" not in from_line:
+            print("warning: sender says they from microsoft but they arent")
+
