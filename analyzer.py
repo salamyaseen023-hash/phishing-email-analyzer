@@ -1,4 +1,5 @@
 print("hello, phishing analyzer")
+score = 0
 
 file = open("samples/phishing1.txt", "r", encoding="utf-8")
 email_text = file.read()
@@ -9,3 +10,6 @@ pressure_words = ["urgent", "immediately", "act now", "suspended"]
 for word in pressure_words:
     if word in email_text.lower():
         print("warning : the phrase " + word + " is found")
+        score += 1
+
+print("pressure words found: " , score)
