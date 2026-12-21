@@ -1,3 +1,5 @@
+import re
+
 print("hello, phishing analyzer")
 score = 0
 
@@ -16,3 +18,6 @@ print("pressure words found: " , score)
 
 if "http://" in email_text.lower():
     print("warning: link not encrypted")
+
+if re.search(r"https?://\d", email_text):
+    print("warning: link uses number addresses")
