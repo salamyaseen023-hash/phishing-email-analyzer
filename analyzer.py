@@ -13,3 +13,6 @@ for word in pressure_words:
         score += 1
 
 print("pressure words found: " , score)
+
+if "http://" in email_text.lower():
+    print("warning: link not encrypted")
