@@ -3,7 +3,9 @@ import re
 print("hello, phishing analyzer")
 score = 0
 
-file = open("samples/safe1.txt", "r", encoding="utf-8")
+filename = input("enter a email file you want to put in?")
+file = open(filename, "r", encoding="utf-8")
+
 email_text = file.read()
 print(email_text)
 
