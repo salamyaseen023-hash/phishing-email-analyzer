@@ -14,13 +14,15 @@ for word in pressure_words:
         print("warning : the phrase " + word + " is found")
         score += 1
 
-print("pressure words found: " , score)
+
 
 if "http://" in email_text.lower():
     print("warning: link not encrypted")
+    score += 1
 
 if re.search(r"https?://\d", email_text):
     print("warning: link uses number addresses")
+    score += 1
 
 for line in email_text.splitlines():
     if line.startswith("From:"):
@@ -28,4 +30,13 @@ for line in email_text.splitlines():
 
         if "microsoft" in from_line and "@microsoft.com" not in from_line:
             print("warning: sender says they from microsoft but they arent")
+            score += 1
 
+print("total warnings:" , score)
+
+if score >= 4:
+    print("verdict High Risk")
+elif score >= 2:
+    print("verdict Medium")
+else:
+    print("verdict low")
