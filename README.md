@@ -38,3 +38,14 @@ python analyzer.py
 - `samples/safe1.txt`: a normal email (should score Low risk)
 
 All sample emails are fake and are only used for testing
+
+## Limitations
+
+This is a beginner project, so it has limits. 
+
+- It only checks for a few pressure words and they must match exactly
+- The fake sender check only works for Microsoft
+- It doesn't check attatchments
+- It only reads plain text files , not real email files like `.eml`
+- It's only been tested on 2 sample emails
+- It follow simple rules, so it can ignore real phishing emails or it can flag normal emails
